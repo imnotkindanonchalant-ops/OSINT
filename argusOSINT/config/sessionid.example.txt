@@ -1,0 +1,1 @@
+﻿paste an instagram sessionid cookie here and rename this file to sessionid.txt
