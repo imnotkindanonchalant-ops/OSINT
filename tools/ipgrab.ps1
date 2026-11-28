@@ -2,7 +2,6 @@
 $Root = Split-Path $PSScriptRoot -Parent
 $py = Join-Path $Root '.venv\Scripts\python.exe'
 if (-not (Test-Path $py)) { $py = 'python' }
-$f = Join-Path $Root 'tools\ipgrab.py'
-$args = @($f, '--port', $Port, '--title', $Title, '--body', $Body)
-if ($Tunnel) { $args += '--tunnel' }
-& $py @args
+$av = @((Join-Path $Root 'tools\ipgrab.py'), '--port', $Port, '--title', $Title, '--body', $Body)
+if ($Tunnel) { $av += '--tunnel' }
+& $py @av
